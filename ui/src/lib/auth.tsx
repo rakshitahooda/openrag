@@ -8,6 +8,7 @@ import {
 } from "react";
 import { getMyInfo, type MyInfo } from "./api/account";
 import { apiUrl, isTokenRejection, TOKEN_KEY } from "./api/client";
+import { clearChatHistory } from "./chat-history";
 
 const CHAINLIT_LOGOUT_COOKIE_NAME = "openrag_chainlit_logout";
 const CHAINLIT_LOGOUT_SIGNAL_HEADER = "x-openrag-chainlit-logout-signal";
@@ -81,6 +82,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const applyExternalLogout = useCallback(async () => {
     if (!(await consumeChainlitLogoutSignal())) return false;
     localStorage.removeItem(TOKEN_KEY);
+    clearChatHistory();
     setUser(null);
     return true;
   }, []);
@@ -135,6 +137,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // so the server revokes the session (and ends the IdP SSO session).
     const wasOidcSession = !localStorage.getItem(TOKEN_KEY);
     localStorage.removeItem(TOKEN_KEY);
+    // Saved chats hold document excerpts: they go with the session.
+    clearChatHistory();
     setUser(null);
     return wasOidcSession;
   }, []);

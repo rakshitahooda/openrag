@@ -1,7 +1,7 @@
 import { useAuth } from "@/lib/auth";
 import { apiUrl, request, TOKEN_KEY } from "@/lib/api/client";
 import { useNavigate } from "react-router-dom";
-import { LogOut, MessageSquare } from "lucide-react";
+import { LogOut, MessageSquare, MessagesSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { SidebarTrigger } from "@/components/ui/sidebar";
@@ -79,6 +79,11 @@ export function Header() {
       <div className="flex-1" />
       {user && (
         <div className="flex items-center gap-5">
+          <Button variant="outline" size="sm" onClick={() => navigate("/chat")} aria-label="Open Chat v2 (Beta)">
+            <MessagesSquare className="h-4 w-4" />
+            Chat v2
+            <span className="rounded bg-primary/10 px-1 py-px text-[10px] font-semibold uppercase text-primary">Beta</span>
+          </Button>
           {user.chainlit_enabled === true && (
             <TooltipProvider>
               <Tooltip>
